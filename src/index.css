@@ -57,6 +57,12 @@ label {
   font-size: 18px;
   font-weight: 600;
   color: #000a;
+  cursor: pointer;
+}
+
+.Btn-Container button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
 }
 
 /* --------------Array Container------------------------ */
@@ -73,7 +79,8 @@ label {
 }
 
 .Array-Box .arrStick {
-  margin-block-start: auto;
+  flex: 1;
+  margin: auto 0.15vw 0;
   background-color: #000a;
 }
 

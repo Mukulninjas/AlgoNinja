@@ -1,8 +1,8 @@
 {
-  "name": "sorting-algo",
+  "name": "algoninja",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://mukulninjas.github.io/sorting-algo",
+  "homepage": ".",
   "dependencies": {
     "@testing-library/jest-dom": "^5.16.5",
     "@testing-library/react": "^13.4.0",
@@ -39,6 +39,7 @@
     ]
   },
   "devDependencies": {
-    "gh-pages": "^5.0.0"
+    "gh-pages": "^5.0.0",
+    "typescript": "^4.9.5"
   }
 }
