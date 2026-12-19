@@ -1,70 +1,49 @@
-# Getting Started with Create React App
+# AlgoNinja
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Learn algorithms by watching them run. AlgoNinja turns the algorithms behind DSA interviews into step-by-step animations you can play, pause, scrub and step through, with a plain-language caption for every step.
 
-## Available Scripts
+**Live now:** Sorting (bubble, selection, insertion, merge, quick, heap) and Searching (linear, binary).
+**Coming next:** Pathfinding on grids, Graphs, Dynamic Programming, Greedy, then a C++ code panel that highlights each line in sync with the animation.
 
-In the project directory, you can run:
+## Run it
 
-### `npm start`
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run test       # Vitest in watch mode (npm run test:run for a single run)
+npm run build      # type-check + production build into dist/
+npm run deploy     # build and publish dist/ to the gh-pages branch
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Routes use the URL hash (`/#/algorithms/sorting/merge-sort`), so the build works on GitHub Pages under any repository name.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Project layout
 
-### `npm test`
+```
+src/
+  engine/        step types, ArrayTracer (records steps), lineMap (C++ line anchors), usePlayer (playback)
+  visualizers/   ArrayBars, Legend   (grid, graph, DP table and tree visualizers come next)
+  components/    layout, controls, input panel, cards
+  pages/         Home, Catalog, AlgorithmPage, NotFound
+  algorithms/
+    categories.ts            topics, in learning-path order
+    registry.ts              finds every algorithm folder automatically
+    sorting/<slug>/index.ts  one folder per algorithm
+    searching/<slug>/index.ts
+  styles/        tokens.css (colours, type), then base, layout, viz and page styles
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Adding an algorithm
 
-### `npm run build`
+Create `src/algorithms/<category>/<slug>/index.ts` that default-exports an algorithm object (copy `sorting/bubble-sort` as a template). It contains:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- **Metadata:** name, difficulty, summary, complexity and tags.
+- **`code.cpp`:** the C++ implementation shown to learners.
+- **Line anchors:** `lineMap(code, { compare: 'if (a[j] > a[j + 1])', ... })` turns code snippets into line numbers, so every step points at the C++ line it represents. A typo in an anchor fails the tests.
+- **`run(input)`:** performs the algorithm through an `ArrayTracer`, calling `compare`, `swap`, `write` and `note` with a caption and line for each step.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The registry, home page and catalog pick the new folder up automatically. The shared test suite then checks it: steps reference real lines, counters never decrease, and the output is correct.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Design
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The look follows an "engineering datasheet" direction: Space Grotesk and Inter, a cobalt `#1240e0` title strip, pale blue panels, and a deep navy dark mode. Bar-state colours (compare, swap, sorted, pivot) were checked with a colour-blindness palette validator in both themes. Every state also has a labelled legend entry, and pointer labels sit under the bars, so colour is never the only cue.

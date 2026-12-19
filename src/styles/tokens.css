@@ -1,0 +1,47 @@
+/*
+ * Design tokens: "engineering datasheet" direction.
+ * Cobalt title strip, white ground, pale blue zones; deep navy at night.
+ * The --s-* state colours are validated with the dataviz palette checker
+ * (all-pairs CVD and normal-vision separation, light and dark surfaces).
+ * Light-mode compare/sorted sit below 3:1 on white, so the visualizer always
+ * pairs colour with a labelled legend and pointer labels.
+ */
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#ffffff, #0a0d18);
+  --zone: light-dark(#eef2ff, #11172b);
+  --zone-2: light-dark(#f6f8ff, #0d1222);
+  --ink: light-dark(#0b1020, #e8ecfb);
+  --muted: light-dark(#4a5372, #9aa4c4);
+  --line: light-dark(#d6ddf5, #232c4a);
+  --brand: #1240e0;
+  --brand-deep: light-dark(#0c2fb0, #0d2a9a);
+  --on-brand: #ffffff;
+  --link: light-dark(#1240e0, #8ea6ff);
+  --focus: light-dark(#1240e0, #8ea6ff);
+
+  --s-idle: light-dark(#8a94b5, #4b5678);
+  --s-compare: light-dark(#f2a600, #d28e05);
+  --s-swap: light-dark(#ec4647, #e5484d);
+  --s-sorted: light-dark(#00b894, #00a888);
+  --s-active: light-dark(#6a4ce2, #9887ef);
+
+  --font-head: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+  --max: 1240px;
+  --gutter: max(5vw, 16px);
+  --shadow: 0 1px 2px rgb(10 13 24 / 0.06), 0 8px 24px rgb(10 13 24 / 0.06);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
